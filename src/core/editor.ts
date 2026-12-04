@@ -1918,13 +1918,13 @@ export class MindMapEditor {
     for (const id of drag.subtree) {
       const el = this.nodeEls.get(id);
       if (el) {
-        el.style.transform = '';
+        el.style.removeProperty('transform');
         el.classList.remove('mm-dragged');
       }
     }
     for (const id of drag.boxes) {
       const el = this.textEls.get(id);
-      if (el) el.style.transform = '';
+      if (el) el.style.removeProperty('transform');
     }
     if (e.type === 'pointercancel') return this.render();
     const dx = (e.clientX - drag.startX) / this.view.scale;

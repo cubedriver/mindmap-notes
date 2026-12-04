@@ -1,6 +1,6 @@
 {
   "name": "mindmap-notes",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Mindmaps für Obsidian – Markdown ⇄ Mindmap",
   "private": true,
   "type": "module",

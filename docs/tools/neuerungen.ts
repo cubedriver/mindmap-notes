@@ -1,4 +1,4 @@
-// Neuerungen: aktuelle Version (Umbenennung), 0.4.0, 0.3.1 und alles seit 0.2.0
+// Neuerungen: aktuelle Version, 0.4.1 (Umbenennung), 0.4.0, 0.3.1 und alles seit 0.2.0
 import { VERSION, logo, note, page, shot, tbIcon } from './lib.ts';
 
 type Item = [icon: string, title: string, text: string];
@@ -59,8 +59,16 @@ const body = `
 <section>
   <div class="newshead">${logo(26)} Mindmap Notes für Obsidian</div>
   <p class="kicker">Version ${VERSION}</p>
+  <h1 class="title">Jetzt direkt in Obsidian installieren</h1>
+  <p class="lead">Mindmap Notes steht im offiziellen Verzeichnis der Community-Plugins. Du kannst es damit direkt in Obsidian finden, installieren und aktuell halten, ganz ohne Installationsprogramm.</p>
+  ${note('ok', 'So geht es', '<p>In Obsidian: Einstellungen → Community-Plugins → <b>Durchsuchen</b>, nach <b>Mindmap Notes</b> suchen, installieren und aktivieren. Neue Versionen erscheinen dort automatisch unter „Nach Updates suchen“.</p>')}
+  <p class="small muted">Version ${VERSION} enthält außerdem kleine technische Anpassungen an Obsidians automatische Prüfung. An Bedienung und Mindmaps ändert sich nichts.</p>
+</section>
+
+<section class="chapter">
+  <p class="kicker">Version 0.4.1</p>
   <h1 class="title">Neuer Name: Mindmap Notes</h1>
-  <p class="lead">Das Plugin hieß bisher „Simple Mindmap“. Weil es im Obsidian-Verzeichnis für Community-Plugins schon ein anderes Plugin mit diesem Namen gibt, heißt es ab Version ${VERSION} <b>Mindmap Notes</b>. Funktionen und Bedienung bleiben gleich.</p>
+  <p class="lead">Das Plugin hieß bisher „Simple Mindmap“. Weil es im Obsidian-Verzeichnis für Community-Plugins schon ein anderes Plugin mit diesem Namen gibt, heißt es ab Version 0.4.1 <b>Mindmap Notes</b>. Funktionen und Bedienung bleiben gleich.</p>
   ${note('ok', 'Einfach drüberinstallieren', '<p>Das Installationsprogramm erkennt eine vorhandene „Simple Mindmap“, übernimmt deine Einstellungen und eigenen Farbpaletten und entfernt die alte Version. Deine Mindmaps bleiben unverändert und öffnen sich wie gewohnt.</p>')}
   ${note('tip', 'Von Hand installiert?', '<p>Kopiere den neuen Ordner <code>mindmap-notes</code> nach <code>.obsidian/plugins/</code>. Dann in Obsidian unter Community-Plugins: <b>Simple Mindmap</b> ausschalten, <b>Mindmap Notes</b> einschalten (es übernimmt dabei deine Einstellungen) und zuletzt Simple Mindmap über das Papierkorb-Symbol entfernen.</p>')}
 </section>

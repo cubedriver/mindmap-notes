@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write # für die Herkunftsnachweise (Artifact Attestations)
+  attestations: write
 
 jobs:
   release:
@@ -31,6 +33,14 @@ jobs:
           if [ "$VERSION" != "${GITHUB_REF_NAME}" ]; then
             echo "Tag ${GITHUB_REF_NAME} passt nicht zu manifest.json ($VERSION)"; exit 1
           fi
+
+      - name: Herkunftsnachweise erzeugen
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            main.js
+            styles.css
+            manifest.json
 
       - name: Release anlegen
         env:
