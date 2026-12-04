@@ -1,0 +1,206 @@
+/* Gemeinsames Layout für Installationsanleitung und Benutzerhandbuch (A4, Druck über Chrome) */
+:root {
+  --ink: #1c1e26;
+  --ink-2: #3a3f4b;
+  --muted: #646a78;
+  --line: #e3e5ec;
+  --paper: #ffffff;
+  --soft: #f5f6fa;
+  --accent: #5b5bd6;
+  --accent-ink: #3e3ea8;
+  --accent-soft: #eeeefc;
+  --ok: #1f9d6b;
+  --ok-soft: #e7f6ef;
+  --warn: #b7791f;
+  --warn-soft: #fdf3e1;
+  --red: #d64545;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+@page {
+  size: A4;
+  margin: 18mm 17mm 20mm 17mm;
+  @bottom-right { content: counter(page); font: 600 8pt var(--font); color: #8a8f9c; }
+}
+@page cover {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html { font: 10.4pt/1.55 var(--font); color: var(--ink); background: var(--paper); }
+body { margin: 0; }
+
+/* ── Titelseite ───────────────────────────── */
+.cover {
+  page: cover;
+  break-after: page;
+  height: 297mm;
+  width: 210mm;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 8%, rgba(91, 91, 214, .16), transparent 42%),
+    radial-gradient(circle at 5% 95%, rgba(240, 160, 60, .14), transparent 40%),
+    #fbfaf7;
+  padding: 26mm 22mm 20mm;
+  display: flex;
+  flex-direction: column;
+}
+.cover .brand { display: flex; align-items: center; gap: 10px; font: 600 11pt var(--display); color: var(--accent-ink); letter-spacing: .02em; }
+.cover .brand svg { width: 30px; height: 30px; }
+.cover h1 { font: 800 38pt/1.04 var(--display); letter-spacing: -.025em; margin: 14mm 0 5mm; color: var(--ink); }
+.cover h1 span { color: var(--accent); }
+.cover .sub { font: 400 14pt/1.45 var(--font); color: var(--ink-2); max-width: 135mm; margin: 0; }
+.cover .art { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; margin: 8mm -6mm; min-height: 0; }
+.cover .art img, .cover .art svg { width: 100%; max-height: 120mm; object-fit: contain; border-radius: 6mm; }
+.cover .meta { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #e2e0da; padding-top: 5mm; font-size: 9.5pt; color: var(--muted); }
+.cover .meta b { color: var(--ink); font-weight: 600; }
+.cover .pill { display: inline-block; padding: 3px 10px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 600; font-size: 9pt; }
+
+/* ── Kapitel ───────────────────────────── */
+.chapter { break-before: page; }
+.chapter.cont { break-before: auto; margin-top: 9mm; }
+.kicker { font: 700 8.5pt var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 2mm; }
+h1.title { font: 800 23pt/1.12 var(--display); letter-spacing: -.02em; margin: 0 0 3mm; }
+h2 { font: 700 14.5pt/1.25 var(--display); letter-spacing: -.01em; margin: 7mm 0 2.5mm; break-after: avoid; }
+h3 { font: 700 11pt/1.3 var(--font); margin: 5mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; }
+.lead { font-size: 12pt; line-height: 1.5; color: var(--ink-2); max-width: 150mm; margin-bottom: 5mm; }
+.muted { color: var(--muted); }
+.small { font-size: 9pt; }
+strong { font-weight: 650; }
+code, .path { font: 9pt var(--mono); background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+.path { white-space: normal; word-break: break-all; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin: 0 0 1.2mm; }
+.ui { font-weight: 650; color: var(--ink); background: linear-gradient(transparent 62%, rgba(91, 91, 214, .16) 62%); padding: 0 1px; }
+
+.kbd, kbd {
+  display: inline-block; min-width: 1.6em; padding: 0 5px; margin: 0 1px;
+  font: 600 8.6pt/1.55 var(--font); text-align: center; color: var(--ink);
+  background: linear-gradient(#fff, #f2f3f7); border: 1px solid #cfd2dc; border-bottom-width: 2px; border-radius: 5px;
+}
+
+/* ── Hinweise ───────────────────────────── */
+.note { display: flex; gap: 3.5mm; padding: 3.5mm 4.5mm; border-radius: 3.5mm; margin: 3mm 0 4mm; break-inside: avoid; font-size: 9.8pt; }
+.note .ic { flex: 0 0 auto; width: 7mm; height: 7mm; border-radius: 50%; display: grid; place-items: center; font: 700 10pt var(--font); color: #fff; }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.note b.h { display: block; margin-bottom: .6mm; }
+.note.tip { background: var(--accent-soft); }
+.note.tip .ic { background: var(--accent); }
+.note.warn { background: var(--warn-soft); }
+.note.warn .ic { background: var(--warn); }
+.note.ok { background: var(--ok-soft); }
+.note.ok .ic { background: var(--ok); }
+
+/* ── Schritte ───────────────────────────── */
+.steps { counter-reset: step; margin: 4mm 0; }
+.step { display: grid; grid-template-columns: 8.5mm 1fr; column-gap: 4.5mm; padding: 0 0 5mm; break-inside: avoid; }
+.step > * { grid-column: 2; }
+.step::before {
+  counter-increment: step; content: counter(step);
+  grid-column: 1; grid-row: 1 / span 20; align-self: start;
+  width: 8.5mm; height: 8.5mm; border-radius: 50%;
+  background: var(--accent); color: #fff; font: 700 11pt/8.5mm var(--display); text-align: center;
+}
+.step h3 { margin: 0 0 1.2mm; font-size: 11.2pt; }
+.step p { margin-bottom: 1.6mm; }
+
+/* Übersicht als Ablauf */
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; margin: 5mm 0 6mm; }
+.flow .f { position: relative; background: var(--soft); border: 1px solid var(--line); border-radius: 3.5mm; padding: 3.5mm 3mm 3mm; text-align: center; font-size: 8.8pt; line-height: 1.35; }
+.flow .f b { display: block; font-size: 9.4pt; margin: 1.6mm 0 .6mm; }
+.flow .n { display: inline-grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; background: var(--accent); color: #fff; font: 700 9.5pt var(--display); }
+.flow .f:not(:last-child)::after { content: '›'; position: absolute; right: -2.6mm; top: 50%; transform: translate(50%, -50%); font: 700 13pt var(--font); color: #a9abd9; z-index: 1; }
+
+/* ── Abbildungen ───────────────────────────── */
+figure { margin: 4mm 0 5mm; break-inside: avoid; }
+figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 2mm; }
+figcaption b { color: var(--ink-2); }
+.frame { position: relative; border-radius: 3mm; overflow: hidden; border: 1px solid #d5d8e1; background: #fff; }
+.crop { position: relative; overflow: hidden; }
+.crop img { position: absolute; display: block; max-width: none; }
+.art img { display: block; width: 100%; border-radius: 4mm; }
+.art.side { float: right; width: 62mm; margin: 0 0 3mm 6mm; }
+.art.wide { margin: 2mm 0 5mm; }
+.art.wide img { height: 62mm; object-fit: cover; }
+.fallback-art { display: block; width: 100%; height: auto; border-radius: 4mm; }
+
+.callout {
+  position: absolute; width: 6.2mm; height: 6.2mm; margin: -3.1mm 0 0 -3.1mm; border-radius: 50%;
+  background: #e5484d; color: #fff; font: 700 8.5pt/6.2mm var(--display); text-align: center;
+  border: 2px solid #fff;
+}
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 6mm; margin: 3mm 0 0; font-size: 9.4pt; }
+.legend div { display: flex; gap: 2.5mm; align-items: baseline; }
+.legend .callout { position: static; flex: 0 0 auto; margin: 0; transform: translateY(1.4mm); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+
+/* ── Tabellen ───────────────────────────── */
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 9.5pt; break-inside: auto; }
+th { text-align: left; font: 700 8pt var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 2mm 2.5mm; border-bottom: 1.5px solid var(--ink); }
+td { padding: 2.2mm 2.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr { break-inside: avoid; }
+td.icon { width: 11mm; }
+.tbicon { display: inline-grid; place-items: center; width: 8mm; height: 8mm; border-radius: 2.2mm; background: var(--soft); border: 1px solid var(--line); color: #4a4f5c; }
+.tbicon.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tbicon svg { width: 5mm; height: 5mm; }
+
+/* ── Schematische Fenster ───────────────────────────── */
+.mock { border-radius: 3mm; border: 1px solid #c6cad5; background: #fff; overflow: hidden; font-size: 9pt; break-inside: avoid; }
+.mock .bar { display: flex; align-items: center; gap: 1.6mm; height: 7.5mm; padding: 0 3mm; background: #eceef2; border-bottom: 1px solid #d8dbe2; font-weight: 600; color: #555b67; font-size: 8.4pt; }
+.mock .bar i { width: 2.6mm; height: 2.6mm; border-radius: 50%; display: inline-block; }
+.mock .bar i:nth-child(1) { background: #ff5f57; } .mock .bar i:nth-child(2) { background: #febc2e; } .mock .bar i:nth-child(3) { background: #28c840; }
+.mock .bar .t { margin-left: 2mm; }
+.mock.win .bar { background: #fff; justify-content: space-between; }
+.mock .body { padding: 4mm; }
+.mock .btn { display: inline-block; padding: 1.2mm 3.4mm; border-radius: 1.6mm; border: 1px solid #c9ccd5; background: #fff; font-weight: 600; font-size: 8.4pt; }
+.mock .btn.primary { background: #0a84ff; border-color: #0a84ff; color: #fff; }
+.mock .btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mock .hl { outline: 2.2px solid #e5484d; outline-offset: 1.2mm; border-radius: 1.6mm; }
+.mock .row { display: flex; align-items: center; justify-content: space-between; gap: 3mm; padding: 2.4mm 0; border-bottom: 1px solid #eef0f4; }
+.mock .row:last-child { border-bottom: none; }
+.mock .switch { width: 8mm; height: 4.6mm; border-radius: 99px; background: #c9ccd5; position: relative; flex: 0 0 auto; }
+.mock .switch::after { content: ''; position: absolute; top: .5mm; left: .5mm; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: #fff; }
+.mock .switch.on { background: var(--accent); }
+.mock .switch.on::after { left: auto; right: .5mm; }
+.mock .side { background: #f6f7f9; border-right: 1px solid #e4e6eb; padding: 3mm; font-size: 8.4pt; color: #555b67; }
+.mock .side div { padding: 1.2mm 2mm; border-radius: 1.4mm; }
+.mock .side .sel { background: #e4e5fb; color: var(--accent-ink); font-weight: 600; }
+.mock .split { display: grid; grid-template-columns: 34mm 1fr; }
+.mock .console { background: #0c1021; color: #d7dbe6; font: 8.4pt/1.6 var(--mono); padding: 4mm; white-space: pre; }
+.mock .console .c { color: #7fd7ff; } .mock .console .g { color: #6ee7a8; } .mock .console .d { color: #7d859c; }
+.mock .list div { padding: 1.6mm 2.5mm; border-radius: 1.4mm; }
+.mock .list .sel { background: #0a84ff; color: #fff; }
+.mock-caption { font-size: 8.2pt; color: var(--muted); margin-top: 1.6mm; }
+
+/* Ordnerbaum */
+.tree { white-space: pre; font: 8.8pt/1.7 var(--mono); background: var(--soft); border: 1px solid var(--line); border-radius: 3mm; padding: 3.5mm 4.5mm; break-inside: avoid; }
+.tree .d { color: var(--accent-ink); font-weight: 600; }
+.tree .c { color: var(--muted); font-family: var(--font); font-size: 8.4pt; }
+
+/* Code */
+pre { font: 8.6pt/1.55 var(--mono); background: #f7f7fa; border: 1px solid var(--line); border-radius: 3mm; padding: 3.5mm 4.5mm; margin: 2mm 0 4mm; white-space: pre-wrap; break-inside: avoid; }
+pre .h { color: var(--accent-ink); font-weight: 700; }
+pre .m { color: #9a6700; }
+pre .k { color: #8a8f9c; }
+
+/* Inhaltsverzeichnis */
+.toc { margin: 6mm 0; }
+.toc a { display: flex; align-items: baseline; gap: 3mm; padding: 2.6mm 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.toc .no { font: 700 10pt var(--display); color: var(--accent); width: 8mm; }
+.toc .tt { font-weight: 600; }
+.toc .ds { color: var(--muted); font-size: 9pt; margin-left: auto; text-align: right; max-width: 85mm; }
+
+.avoid { break-inside: avoid; }
+.pb { break-before: page; }
+.clear { clear: both; }
+table.tight td { padding-top: 0.9mm; padding-bottom: 0.9mm; }
+table.tight .tbicon { width: 7mm; height: 7mm; }
+table.tight { font-size: 9.2pt; }

@@ -1,0 +1,93 @@
+// Browser-Demo: links Markdown, rechts Mindmap – beide Richtungen live.
+import { MindMapEditor } from '../src/core/editor.ts';
+import { cleanTemplates, type PaletteTemplate } from '../src/core/themes.ts';
+
+const PALETTE_KEY = 'mindmap-notes-demo-palettes';
+function loadPalettes(): PaletteTemplate[] {
+  try {
+    return cleanTemplates(JSON.parse(localStorage.getItem(PALETTE_KEY) ?? '[]'));
+  } catch {
+    return [];
+  }
+}
+
+const SAMPLE = `---
+mindmap-plugin: basic
+---
+
+# Urlaubsplanung
+
+## Reiseziel
+- Portugal
+\t- Lissabon
+\t- Algarve
+- [[Norwegen]]
+- Kroatien :: Adria-Küste mit über 1000 Inseln
+	:: Euro seit 2023
+
+## Budget
+- Flüge **≈ 600 €**
+- Unterkunft
+- Mietwagen
+	→ nötig für: Algarve
+
+## Packliste
+- [x] Reisepass
+- [ ] Ladegeräte
+- [ ] Sonnencreme
+
+## Termine
+1. Urlaub einreichen
+2. Flüge buchen
+3. Hotel buchen
+
+## Ideen
+Notizen zur Reise: früh buchen lohnt sich.
+
+- Surfkurs ==ausprobieren==
+- Fotobuch #reise
+
+%% mindmap:settings
+\`\`\`json
+{
+  "texts": [
+    {
+      "text": "# Bemerkung\\n**Budget** bis Ende März klären.\\n\\n- Angebote vergleichen\\n- [ ] Rückruf Reisebüro",
+      "x": 300,
+      "y": -310,
+      "w": 230
+    }
+  ]
+}
+\`\`\`
+%%
+`;
+
+let title = 'Urlaubsplanung';
+const ta = document.getElementById('md') as HTMLTextAreaElement;
+const host = document.getElementById('map') as HTMLElement;
+ta.value = SAMPLE;
+
+const editor = new MindMapEditor(
+  host,
+  {
+    onChange: (md) => {
+      ta.value = md;
+    },
+    openLink: (href, internal) => {
+      if (!internal) window.open(href, '_blank');
+      else alert(`Interner Link: ${href}`);
+    },
+    title: () => title,
+    rename: (name) => {
+      title = name;
+      document.title = `${name} – Demo`;
+    },
+    notify: (msg) => console.info(msg),
+    savePalettes: (list) => localStorage.setItem(PALETTE_KEY, JSON.stringify(list)),
+  },
+  { defaultTheme: 'classic', defaultLayout: 'horizontal', palettes: loadPalettes() },
+);
+editor.load(SAMPLE, true);
+ta.addEventListener('input', () => editor.load(ta.value, false));
+(window as unknown as { editor: MindMapEditor }).editor = editor;

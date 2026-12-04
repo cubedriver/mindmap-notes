@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="160" viewBox="0 0 280 160">
+  <rect width="280" height="160" rx="18" fill="#F6F8FB"/>
+  <g stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M140 80 C110 80 100 40 62 40" stroke="#E8505B"/>
+    <path d="M140 80 C110 80 100 120 62 120" stroke="#22A6B3"/>
+    <path d="M140 80 C170 80 180 40 218 40" stroke="#F0932B"/>
+    <path d="M140 80 C170 80 180 120 218 120" stroke="#5BAF4A"/>
+  </g>
+  <rect x="100" y="62" width="80" height="36" rx="18" fill="#1F2328"/>
+  <circle cx="54" cy="40" r="12" fill="#E8505B"/>
+  <circle cx="54" cy="120" r="12" fill="#22A6B3"/>
+  <circle cx="226" cy="40" r="12" fill="#F0932B"/>
+  <circle cx="226" cy="120" r="12" fill="#5BAF4A"/>
+  <text x="140" y="86" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Bild</text>
+</svg>

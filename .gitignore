@@ -1,0 +1,16 @@
+# Abhängigkeiten und Build-Ergebnisse (werden neu erzeugt)
+node_modules/
+main.js
+demo/demo.js
+docs/tools/shot.js
+docs/build/
+dist/
+
+# fertige PDFs: liegen im Installationspaket am Release
+docs/*.pdf
+
+# Werkzeug- und Systemdateien
+.DS_Store
+.claude/
+.impeccable/
+*.log

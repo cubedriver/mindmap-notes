@@ -1,0 +1,9 @@
+{
+  "id": "mindmap-notes",
+  "name": "Mindmap Notes",
+  "version": "0.4.1",
+  "minAppVersion": "1.5.0",
+  "description": "Open any Markdown note as a freely arrangeable mind map for brainstorming, learning and planning. Every change is saved back as plain Markdown headings and lists.",
+  "author": "Holger Turck",
+  "isDesktopOnly": false
+}

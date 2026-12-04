@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <title>Aufbau einer Silizium-Solarzelle</title>
+  <rect width="420" height="300" rx="14" fill="#FFFDF6"/>
+  <!-- Sonne und Licht -->
+  <circle cx="44" cy="40" r="20" fill="#F59F00"/>
+  <g stroke="#F59F00" stroke-width="3" stroke-linecap="round">
+    <line x1="44" y1="8" x2="44" y2="14"/><line x1="44" y1="66" x2="44" y2="72"/>
+    <line x1="12" y1="40" x2="18" y2="40"/><line x1="70" y1="40" x2="76" y2="40"/>
+    <line x1="21" y1="17" x2="25" y2="21"/><line x1="63" y1="59" x2="67" y2="63"/>
+    <line x1="21" y1="63" x2="25" y2="59"/><line x1="63" y1="21" x2="67" y2="17"/>
+  </g>
+  <g stroke="#E8590C" stroke-width="2.2" fill="none" stroke-dasharray="5 4">
+    <path d="M78 52 L150 92"/><path d="M92 40 L210 92"/><path d="M96 28 L270 92"/>
+  </g>
+  <text x="168" y="40" fill="#C2410C" font-weight="600">Photonen</text>
+  <!-- Frontkontakt -->
+  <g fill="#495057">
+    <rect x="130" y="92" width="10" height="8"/><rect x="200" y="92" width="10" height="8"/>
+    <rect x="270" y="92" width="10" height="8"/><rect x="340" y="92" width="10" height="8"/>
+  </g>
+  <!-- Antireflexschicht -->
+  <rect x="110" y="100" width="260" height="8" fill="#1971C2"/>
+  <!-- n-Schicht -->
+  <rect x="110" y="108" width="260" height="40" fill="#74C0FC"/>
+  <text x="240" y="133" text-anchor="middle" fill="#0B3D66" font-weight="600">n-Silizium (Phosphor)</text>
+  <!-- Übergang -->
+  <rect x="110" y="148" width="260" height="6" fill="#FFD43B"/>
+  <!-- p-Schicht -->
+  <rect x="110" y="154" width="260" height="76" fill="#FFA8A8"/>
+  <text x="240" y="196" text-anchor="middle" fill="#7A1C1C" font-weight="600">p-Silizium (Bor)</text>
+  <!-- Rückkontakt -->
+  <rect x="110" y="230" width="260" height="10" fill="#495057"/>
+  <!-- Ladungsträger -->
+  <circle cx="128" cy="128" r="6" fill="#1864AB"/><text x="128" y="132" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">−</text>
+  <circle cx="300" cy="175" r="6" fill="#C92A2A"/><text x="300" y="179" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">+</text>
+  <!-- Beschriftung links -->
+  <g fill="#343A40" font-size="11.5" text-anchor="end">
+    <text x="102" y="99">Frontkontakt</text>
+    <text x="102" y="113">Antireflexschicht</text>
+    <text x="102" y="155">p-n-Übergang</text>
+    <text x="102" y="240">Rückkontakt</text>
+  </g>
+  <g stroke="#ADB5BD" stroke-width="1">
+    <line x1="104" y1="95" x2="130" y2="95"/><line x1="104" y1="109" x2="110" y2="104"/>
+    <line x1="104" y1="151" x2="110" y2="151"/><line x1="104" y1="236" x2="110" y2="235"/>
+  </g>
+  <!-- Stromkreis -->
+  <path d="M375 96 H400 V266 H240 V240" fill="none" stroke="#2B8A3E" stroke-width="2.5"/>
+  <circle cx="400" cy="181" r="13" fill="#fff" stroke="#2B8A3E" stroke-width="2.5"/>
+  <path d="M394 181 l4 4 l8 -9" fill="none" stroke="#2B8A3E" stroke-width="2"/>
+  <text x="250" y="285" text-anchor="middle" fill="#2B8A3E" font-weight="600">Gleichstrom (DC) zum Verbraucher</text>
+</svg>
