@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { EN } from '../src/core/i18n-en.ts';
-import { getLang, setLang, tr } from '../src/core/i18n.ts';
+import { configureLanguage, getLang, onLangChange, setLang, tr, type Lang } from '../src/core/i18n.ts';
 import { HELP, HELP_ART_NAMES, helpArt, helpEntry } from '../src/core/help.ts';
 import { HELP_EN } from '../src/core/help-en.ts';
 import { THEMES } from '../src/core/themes.ts';
@@ -86,4 +86,30 @@ test('Grafiken der Hilfekarten zeigen auf Englisch keine deutschen Beschriftunge
   } finally {
     setLang(before);
   }
+});
+
+test('Sprache: Startwert und Speichern kommen von außen (Plugin-Einstellungen bzw. Demo)', () => {
+  const before = getLang();
+  const saved: Lang[] = [];
+  const heard: Lang[] = [];
+  const off = onLangChange((l) => heard.push(l));
+  try {
+    const other: Lang = before === 'de' ? 'en' : 'de';
+    configureLanguage({ initial: other, save: (l) => saved.push(l) });
+    assert.equal(getLang(), other);
+    assert.deepEqual(saved, [], 'der Startwert wird nicht zurückgespeichert');
+    setLang(before);
+    setLang(before); // keine Änderung → nichts speichern
+    assert.deepEqual(saved, [before]);
+    assert.deepEqual(heard, [other, before]);
+  } finally {
+    off();
+    configureLanguage({});
+    setLang(before);
+  }
+});
+
+test('der Kern speichert nichts selbst im Browser (kein localStorage in src/)', () => {
+  const hits = files('src').filter((f) => readFileSync(f, 'utf8').includes('localStorage'));
+  assert.deepEqual(hits, []);
 });

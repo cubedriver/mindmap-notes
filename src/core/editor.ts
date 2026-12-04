@@ -2856,23 +2856,12 @@ export class MindMapEditor {
     const raw = box ? box.text : findNode(this.doc, id)?.node.text;
     const textEl = (box ? this.textEls.get(id) : this.nodeEls.get(id))?.querySelector('.mm-text');
     if (!raw || !textEl) return undefined;
-    const d = this.el.ownerDocument as Document & {
-      caretPositionFromPoint?(x: number, y: number): { offsetNode: Node; offset: number } | null;
-      caretRangeFromPoint?(x: number, y: number): Range | null;
-    };
-    let container: Node | null = null;
-    let offset = 0;
-    if (d.caretPositionFromPoint) {
-      const p = d.caretPositionFromPoint(x, y);
-      if (p) ({ offsetNode: container, offset } = p);
-    } else if (d.caretRangeFromPoint) {
-      const r = d.caretRangeFromPoint(x, y);
-      if (r) [container, offset] = [r.startContainer, r.startOffset];
-    }
-    if (!container || !textEl.contains(container)) return undefined;
+    const d = this.el.ownerDocument;
+    const hit = caretFromPoint(d, x, y);
+    if (!hit || !textEl.contains(hit.node)) return undefined;
     const range = d.createRange();
     range.setStart(textEl, 0);
-    range.setEnd(container, offset);
+    range.setEnd(hit.node, hit.offset);
     return rawOffset(raw, textEl.textContent ?? '', range.toString().length);
   }
 
@@ -4968,6 +4957,24 @@ function setShown(el: HTMLElement | SVGElement, shown: boolean): void {
 /** Element sichtbar machen oder unsichtbar, ohne dass es seinen Platz verliert. */
 function setVisible(el: HTMLElement | SVGElement, visible: boolean): void {
   el.style.visibility = visible ? '' : 'hidden';
+}
+
+/**
+ * Textstelle (Knoten und Zeichenversatz) unter einem Bildschirmpunkt.
+ * Standard ist `caretPositionFromPoint`. Nur Browser ohne diese Methode
+ * (ältere Safari-Versionen, z. B. unter iOS) nutzen ersatzweise `caretRangeFromPoint`.
+ */
+function caretFromPoint(d: Document, x: number, y: number): { node: Node; offset: number } | null {
+  // Laufzeitprüfung: laut Typen gibt es die Methode immer, in älteren Browsern fehlt sie aber
+  const std = d as Partial<Pick<Document, 'caretPositionFromPoint'>>;
+  if (std.caretPositionFromPoint) {
+    const p = d.caretPositionFromPoint(x, y);
+    return p ? { node: p.offsetNode, offset: p.offset } : null;
+  }
+  // Rückfall nur für Browser ohne caretPositionFromPoint
+  const legacy = d as unknown as { caretRangeFromPoint?: (x: number, y: number) => Range | null };
+  const r = legacy.caretRangeFromPoint?.(x, y);
+  return r ? { node: r.startContainer, offset: r.startOffset } : null;
 }
 
 /** Benötigte Höhe eines Eingabefelds für seinen Inhalt (kurz auf Höhe 0 gesetzt, siehe .mm-measure). */

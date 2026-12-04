@@ -2,6 +2,7 @@
 // shot.html?theme=classic&action=gallery&select=Budget&title=Urlaubsplanung
 import { MindMapEditor } from '../../src/core/editor.ts';
 import { setLang, tr } from '../../src/core/i18n.ts';
+import { configureHelp } from '../../src/core/help.ts';
 
 const params = new URLSearchParams(location.search);
 const theme = params.get('theme') ?? 'classic';
@@ -119,11 +120,7 @@ still.textContent = '.mm-help-card { transition: none !important; }';
 document.head.append(still);
 
 // Info-Symbole der Hilfe nur auf Wunsch (help=1), damit die übrigen Bilder gleich bleiben
-try {
-  localStorage.setItem('mindmap-notes-help', params.get('help') === '1' ? 'on' : 'off');
-} catch {
-  // ohne Speicher bleibt die Voreinstellung
-}
+configureHelp({ initial: params.get('help') === '1' });
 
 const md =
   params.get('md') === 'empty'

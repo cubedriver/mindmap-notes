@@ -1,4 +1,4 @@
-// Neuerungen: aktuelle Version, 0.4.1 (Umbenennung), 0.4.0, 0.3.1 und alles seit 0.2.0
+// Neuerungen: aktuelle Version, 0.4.2 (Community-Plugins), 0.4.1 (Umbenennung), 0.4.0, 0.3.1 und alles seit 0.2.0
 import { VERSION, logo, note, page, shot, tbIcon } from './lib.ts';
 
 type Item = [icon: string, title: string, text: string];
@@ -59,10 +59,18 @@ const body = `
 <section>
   <div class="newshead">${logo(26)} Mindmap Notes für Obsidian</div>
   <p class="kicker">Version ${VERSION}</p>
+  <h1 class="title">Einstellungen wandern mit dem Vault</h1>
+  <p class="lead">Die gewählte Sprache und ob die Hilfe ein- oder ausgeschaltet ist, speichert Mindmap Notes jetzt in seinen eigenen Plugin-Einstellungen. Damit gelten sie überall, wo du den Vault öffnest, zum Beispiel über Obsidian Sync auch auf anderen Geräten.</p>
+  ${note('tip', 'Nach dem Update', '<p>Beim ersten Start gilt die Sprache von Obsidian, die Hilfe ist eingeschaltet. Falls du vorher eine andere Sprache gewählt hattest, wähle sie einmal neu: unten links mit <b>DE | EN</b> oder unter Einstellungen → Mindmap Notes → <b>Sprache / Language</b>. Dasselbe gilt für das <b>?</b>, wenn du die Hilfe ausgeschaltet hattest.</p>')}
+  <p class="small muted">Außerdem setzt ein Klick in ein Thema die Schreibmarke jetzt über die aktuelle Schnittstelle der Browser. An Bedienung und Mindmaps ändert sich nichts.</p>
+</section>
+
+<section class="chapter">
+  <p class="kicker">Version 0.4.2</p>
   <h1 class="title">Jetzt direkt in Obsidian installieren</h1>
   <p class="lead">Mindmap Notes steht im offiziellen Verzeichnis der Community-Plugins. Du kannst es damit direkt in Obsidian finden, installieren und aktuell halten, ganz ohne Installationsprogramm.</p>
   ${note('ok', 'So geht es', '<p>In Obsidian: Einstellungen → Community-Plugins → <b>Durchsuchen</b>, nach <b>Mindmap Notes</b> suchen, installieren und aktivieren. Neue Versionen erscheinen dort automatisch unter „Nach Updates suchen“.</p>')}
-  <p class="small muted">Version ${VERSION} enthält außerdem kleine technische Anpassungen an Obsidians automatische Prüfung. An Bedienung und Mindmaps ändert sich nichts.</p>
+  <p class="small muted">Version 0.4.2 enthält außerdem kleine technische Anpassungen an Obsidians automatische Prüfung. An Bedienung und Mindmaps ändert sich nichts.</p>
 </section>
 
 <section class="chapter">

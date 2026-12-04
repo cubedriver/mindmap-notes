@@ -9,6 +9,7 @@ import {
   TFolder,
   WorkspaceLeaf,
   addIcon,
+  getLanguage,
   normalizePath,
   type App,
   type ViewState,
@@ -17,7 +18,8 @@ import { ICON, MindMapView, VIEW_TYPE } from './view.ts';
 import { THEMES, cleanTemplates, type PaletteTemplate } from './core/themes.ts';
 import type { LayoutMode } from './core/model.ts';
 import { iconPaths } from './core/icons.ts';
-import { getLang, onLangChange, setLang, tr, type Lang } from './core/i18n.ts';
+import { configureLanguage, getLang, onLangChange, setLang, tr, type Lang } from './core/i18n.ts';
+import { configureHelp } from './core/help.ts';
 
 /** Frontmatter-Schlüssel, der eine Notiz automatisch als Mindmap öffnet. */
 export const FRONTMATTER_KEY = 'mindmap-plugin';
@@ -29,6 +31,10 @@ interface Settings {
   newFileFolder: string;
   /** Eigene Farbpaletten (Vorlagen aus dem Paletten-Manager) */
   palettes: PaletteTemplate[];
+  /** Sprache der Oberfläche; fehlt = Sprache von Obsidian */
+  lang?: Lang;
+  /** Info-Symbole der Hilfe an oder aus; fehlt = an */
+  help?: boolean;
 }
 
 const DEFAULTS: Settings = {
@@ -50,6 +56,23 @@ export default class MindmapNotesPlugin extends Plugin {
     this.settings = { ...DEFAULTS, ...(own ?? legacy) };
     this.settings.palettes = cleanTemplates(this.settings.palettes);
     if (legacy) await this.saveData(this.settings); // alte Einstellungen gleich unter neuem Namen sichern
+    // Sprache und Hilfe liegen in den Plugin-Einstellungen (wandern mit dem Vault, z. B. per Obsidian Sync).
+    // Vor allem anderen setzen, damit Befehle und Ansichten gleich in der richtigen Sprache erscheinen.
+    const lang = this.settings.lang;
+    configureLanguage({
+      initial: lang === 'de' || lang === 'en' ? lang : obsidianLang(),
+      save: (l) => {
+        this.settings.lang = l;
+        void this.saveData(this.settings);
+      },
+    });
+    configureHelp({
+      initial: this.settings.help !== false,
+      save: (on) => {
+        this.settings.help = on;
+        void this.saveData(this.settings);
+      },
+    });
     addIcon(
       ICON,
       `<g transform="scale(4.1667)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconPaths('mindmap')}</g>`,
@@ -317,7 +340,7 @@ class SettingsTab extends PluginSettingTab {
     containerEl.empty();
     const s = this.plugin.settings;
 
-    // Sprache der Oberfläche (gilt für alle Mindmaps, wird im Gerät gespeichert)
+    // Sprache der Oberfläche (gilt für alle Mindmaps, wird in den Plugin-Einstellungen gespeichert)
     new Setting(containerEl)
       .setName('Sprache / Language')
       .setDesc(tr('Oberfläche auf Deutsch oder Englisch. Auch unten links in jeder Mindmap umschaltbar. Befehle und Menüs übernehmen die Sprache nach einem Neustart von Obsidian.'))
@@ -401,6 +424,14 @@ class SettingsTab extends PluginSettingTab {
       );
     }
   }
+}
+
+/** Oberflächensprache von Obsidian (Deutsch oder sonst Englisch). */
+function obsidianLang(): Lang {
+  // getLanguage() gibt es erst ab Obsidian 1.8.7; in älteren Versionen fehlt die Funktion zur Laufzeit
+  const get = getLanguage as (() => string) | undefined;
+  const code = typeof get === 'function' ? get() : 'en';
+  return code.toLowerCase().startsWith('de') ? 'de' : 'en';
 }
 
 /** Sicherheitsabfrage vor dem Löschen einer Vorlage. */

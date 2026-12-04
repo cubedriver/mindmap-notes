@@ -774,9 +774,26 @@ function art(name: string): string {
 
 // ───────────────────────── Ebene mit Info-Symbolen ─────────────────────────
 
-const STORE = 'mindmap-notes-help';
-/** Schlüssel aus der Zeit, als das Plugin noch „Simple Mindmap“ hieß */
-const OLD_STORE = 'simple-mindmap-help';
+/** Info-Symbole an oder aus (Vorgabe: an); gilt für alle Mindmaps */
+let helpOn = true;
+/** Speichert die Einstellung dauerhaft (vom Plugin bzw. der Demo gesetzt) */
+let saveHelp: ((on: boolean) => void) | null = null;
+
+export interface HelpStorage {
+  /** Zustand beim Start, z. B. aus den Plugin-Einstellungen; fehlt = an */
+  initial?: boolean;
+  /** wird bei jedem Ein- und Ausschalten aufgerufen, um den Zustand zu sichern */
+  save?: (on: boolean) => void;
+}
+
+/**
+ * Woher der Zustand der Hilfe kommt und wohin ein Umschalten gespeichert wird.
+ * Der Kern selbst merkt sich nichts; vor dem ersten Anzeigen einer Mindmap aufrufen.
+ */
+export function configureHelp(opts: HelpStorage): void {
+  if (opts.initial !== undefined) helpOn = opts.initial;
+  saveHelp = opts.save ?? null;
+}
 
 export interface HelpLayerOptions {
   /** Elemente, deren Änderungen (Größe, Position, Inhalt) die Info-Symbole verschieben */
@@ -1221,17 +1238,10 @@ export function fillHelpCard(c: HTMLElement, key: string, disabled = false): voi
 }
 
 function readSetting(): boolean {
-  try {
-    return (window.localStorage.getItem(STORE) ?? window.localStorage.getItem(OLD_STORE)) !== 'off';
-  } catch {
-    return true;
-  }
+  return helpOn;
 }
 
 function writeSetting(on: boolean): void {
-  try {
-    window.localStorage.setItem(STORE, on ? 'on' : 'off');
-  } catch {
-    // ohne Speicher gilt die Einstellung nur bis zum Schließen
-  }
+  helpOn = on;
+  saveHelp?.(on);
 }

@@ -1,6 +1,32 @@
 // Browser-Demo: links Markdown, rechts Mindmap – beide Richtungen live.
 import { MindMapEditor } from '../src/core/editor.ts';
 import { cleanTemplates, type PaletteTemplate } from '../src/core/themes.ts';
+import { configureLanguage } from '../src/core/i18n.ts';
+import { configureHelp } from '../src/core/help.ts';
+
+// Sprache und Hilfe merkt sich die Demo im Browser (das Plugin nutzt dafür seine Einstellungen)
+const LANG_KEY = 'mindmap-notes-lang';
+const HELP_KEY = 'mindmap-notes-help';
+function readKey(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function writeKey(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // ohne Speicher gilt die Wahl nur bis zum Schließen
+  }
+}
+const storedLang = readKey(LANG_KEY);
+configureLanguage({
+  initial: storedLang === 'de' || storedLang === 'en' ? storedLang : undefined,
+  save: (l) => writeKey(LANG_KEY, l),
+});
+configureHelp({ initial: readKey(HELP_KEY) !== 'off', save: (on) => writeKey(HELP_KEY, on ? 'on' : 'off') });
 
 const PALETTE_KEY = 'mindmap-notes-demo-palettes';
 function loadPalettes(): PaletteTemplate[] {
